@@ -22,6 +22,15 @@ projects/
 tmp
 wandb/
 
+# Local deployment/runtime artifacts
+cache/
+data/
+datasets/
+models/
+outputs/
+runs/
+packages/ltx-trainer/webui_data/
+
 # Model checkpoints
 *.ckpt
 *.pt

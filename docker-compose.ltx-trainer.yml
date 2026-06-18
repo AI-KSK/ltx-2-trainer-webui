@@ -1,0 +1,24 @@
+services:
+  ltx-trainer:
+    build:
+      context: .
+      dockerfile: Dockerfile.ltx-trainer
+    image: ltx-trainer-ui:local
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    volumes:
+      - ./models:/workspace/LTX-2/models
+      - ./data:/workspace/LTX-2/data
+      - ./datasets:/workspace/LTX-2/datasets
+      - ./outputs:/workspace/LTX-2/outputs
+      - ./runs:/workspace/LTX-2/runs
+      - ./cache:/workspace/LTX-2/cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

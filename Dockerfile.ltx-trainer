@@ -1,0 +1,25 @@
+FROM nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    UV_LINK_MODE=copy \
+    UV_CONCURRENT_DOWNLOADS=16 \
+    UV_CONCURRENT_BUILDS=8 \
+    HF_HOME=/workspace/LTX-2/cache/huggingface \
+    WANDB_MODE=offline \
+    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+    LTX_UI_HOST=0.0.0.0 \
+    LTX_UI_PORT=7860
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git curl ca-certificates ffmpeg libgl1 libglib2.0-0 python3 python3-venv python3-dev build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH="/root/.local/bin:${PATH}"
+
+WORKDIR /workspace/LTX-2
+COPY . .
+RUN uv sync --frozen --extra xformers && chmod +x scripts/*.sh
+
+EXPOSE 7860
+CMD ["bash", "scripts/start-ui.sh"]
